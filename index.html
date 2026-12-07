@@ -1,0 +1,1505 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مواقيت — معتز الأسمري</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#031712',
+            emeraldRoyal: '#06281f',
+            emeraldCard: '#083328',
+            emeraldSoft: '#0d4436',
+            goldRoyal: '#d4af37',
+            goldLight: '#f3d266',
+            goldDim: '#9a7b22',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tabular numbers to guarantee zero layout jitter on live ticking digits */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Royal Emerald & Gold Islamic Geometric Background */
+    body {
+      background-color: #031712;
+      color: #f8fafc;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 14%, rgba(16, 185, 129, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(212, 175, 55, 0.10), transparent 48%),
+        linear-gradient(180deg, #031712 0%, #05221a 50%, #031510 100%);
+    }
+
+    /* Subtle repeating 8-point Islamic star SVG pattern overlay */
+    .islamic-pattern-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.065' stroke-width='1'%3E%3Cpolygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/%3E%3Crect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+
+    /* Gold Metallic Text Gradient */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f8e394 0%, #d4af37 45%, #b58d22 75%, #f5dc84 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Royal Gold Glow for Next Prayer & Imminent Cards */
+    @keyframes royalGoldPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55), 0 0 22px rgba(212, 175, 55, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 0 1px rgba(243, 210, 102, 0.85), 0 0 32px rgba(212, 175, 55, 0.34);
+      }
+    }
+
+    .gold-glow-active {
+      animation: royalGoldPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #031712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.6);
+    }
+  </style>
+</head>
+<body class="islamic-pattern-bg antialiased selection:bg-goldRoyal/30 selection:text-goldLight">
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-7">
+
+    <!-- =====================================================================
+         1. ROYAL ISLAMIC HEADER: BASMALA, BRAND IDENTITY & LIVE KSA CLOCK
+    ====================================================================== -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-emeraldCard/95 via-emeraldRoyal/95 to-emeraldDeep/95 border border-goldRoyal/35 p-5 sm:p-8 shadow-2xl backdrop-blur-md">
+      <!-- Ornate Islamic Corner Flourishes (Top-Right & Top-Left) -->
+      <svg aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 text-goldRoyal/25" viewBox="0 0 120 120" fill="none">
+        <path d="M120 0H20C20 55.2285 64.7715 100 120 100V0Z" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M120 14H42C42 57.0782 76.9218 92 120 92" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="96" cy="24" r="10" stroke="currentColor" stroke-width="1.2"/>
+        <polygon points="96,10 100,20 110,24 100,28 96,38 92,28 82,24 92,20" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <svg aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-24 h-24 sm:w-32 sm:h-32 text-goldRoyal/25 -scale-x-100" viewBox="0 0 120 120" fill="none">
+        <path d="M120 0H20C20 55.2285 64.7715 100 120 100V0Z" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M120 14H42C42 57.0782 76.9218 92 120 92" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="96" cy="24" r="10" stroke="currentColor" stroke-width="1.2"/>
+        <polygon points="96,10 100,20 110,24 100,28 96,38 92,28 82,24 92,20" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <!-- Ornate Basmala -->
+      <div class="relative text-center mb-5">
+        <p class="font-amiri text-xl sm:text-3xl font-bold gold-gradient-text tracking-wide drop-shadow">
+          ✦ بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ✦
+        </p>
+        <!-- Arabesque Divider -->
+        <div class="mt-2.5 flex items-center justify-center gap-3">
+          <span class="h-px w-16 sm:w-28 bg-gradient-to-l from-goldRoyal/70 to-transparent"></span>
+          <svg aria-hidden="true" class="w-5 h-5 text-goldRoyal" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+          </svg>
+          <span class="h-px w-16 sm:w-28 bg-gradient-to-r from-goldRoyal/70 to-transparent"></span>
+        </div>
+      </div>
+
+      <!-- Brand Title + Live Saudi Clock Grid -->
+      <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <!-- Brand Identity -->
+        <div class="text-center lg:text-right space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldRoyal/10 border border-goldRoyal/35 text-goldLight text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-goldLight animate-ping"></span>
+            <span>التوقيت الرسمي للمملكة العربية السعودية (UTC+3) • تقويم أم القرى</span>
+          </div>
+
+          <div>
+            <h1 class="font-amiri text-4xl sm:text-6xl font-bold gold-gradient-text leading-tight">
+              مواقيت
+            </h1>
+            <p class="font-amiri text-xl sm:text-2xl font-bold text-emerald-100/95 mt-0.5">
+              معتز الأسمري
+            </p>
+          </div>
+
+          <p class="text-emerald-100/75 text-xs sm:text-sm max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            منصة زمنية متكاملة لمتابعة مواقيت الصلاة والعد التنازلي للمناسبات الإسلامية المباركة والتقويم الدراسي السعودي بدقة عالية.
+          </p>
+        </div>
+
+        <!-- Live Digital Saudi Clock & Dual Calendar Card -->
+        <div class="relative bg-emeraldDeep/90 border border-goldRoyal/40 rounded-2xl p-4 sm:p-5 lg:min-w-[350px] text-center space-y-2 shadow-inner">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-goldLight/90">
+            <span>الساعة الرسمية الآن (مكة المكرمة / الرياض)</span>
+          </div>
+
+          <div
+            id="saudi-clock"
+            dir="ltr"
+            class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-wider py-1"
+          >
+            --:--:--
+          </div>
+
+          <div class="h-px w-3/4 mx-auto bg-gradient-to-r from-transparent via-goldRoyal/45 to-transparent"></div>
+
+          <div id="hijri-date" class="font-amiri text-lg sm:text-xl font-bold text-goldLight">
+            جاري تحميل التاريخ الهجري...
+          </div>
+          <div id="gregorian-date" class="text-xs sm:text-sm text-emerald-100/80 font-semibold">
+            جاري تحميل التاريخ الميلادي...
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Controls & Override Status Bar -->
+      <div class="relative mt-6 pt-5 border-t border-goldRoyal/25 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div id="override-banner" class="text-xs sm:text-sm text-emerald-100/85 flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span>جميع العدادات تعمل وفق الضبط الرسمي المعتمد.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="open-add-modal-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-goldRoyal to-goldLight hover:brightness-105 active:scale-[0.99] text-emeraldDeep text-xs sm:text-sm font-extrabold shadow-lg shadow-goldRoyal/15 transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>＋</span>
+            <span>إضافة عداد مخصص</span>
+          </button>
+
+          <button
+            id="reset-all-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-emeraldSoft/70 hover:bg-emeraldSoft active:scale-[0.99] border border-goldRoyal/30 text-xs sm:text-sm font-bold text-goldLight transition cursor-pointer"
+          >
+            استعادة الضبط الرسمي للجميع
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         2. ROYAL PRAYER TIMES & LIVE NEXT-PRAYER COUNTDOWN CARD
+    ====================================================================== -->
+    <section aria-labelledby="prayer-heading" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emeraldCard/95 to-emeraldDeep/95 border border-goldRoyal/35 p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <svg aria-hidden="true" class="w-6 h-6 text-goldRoyal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3C9.5 6 7 8.5 7 12v8h10v-8c0-3.5-2.5-6-5-9z"/>
+              <path d="M4 20h16M9 20v-4a3 3 0 016 0v4"/>
+            </svg>
+            <h2 id="prayer-heading" class="font-amiri text-2xl sm:text-3xl font-bold gold-gradient-text">
+              مواقيت الصلاة والعد التنازلي للأذان القادم
+            </h2>
+          </div>
+          <p id="next-prayer-countdown" class="text-sm sm:text-base font-extrabold text-goldLight tabular-nums">
+            جاري حساب الصلاة القادمة...
+          </p>
+        </div>
+
+        <!-- 6 Saudi Cities Selector -->
+        <div class="flex items-center gap-3 self-start md:self-auto bg-emeraldDeep/80 border border-goldRoyal/30 rounded-2xl px-3.5 py-2">
+          <label for="prayer-city-select" class="text-xs sm:text-sm font-bold text-goldLight/90 whitespace-nowrap">
+            اختر المدينة:
+          </label>
+          <select
+            id="prayer-city-select"
+            class="bg-transparent text-white focus:outline-none text-sm sm:text-base font-extrabold cursor-pointer pr-1"
+          >
+            <option value="abha" class="bg-emeraldDeep text-white">أبها</option>
+            <option value="makkah" class="bg-emeraldDeep text-white">مكة المكرمة</option>
+            <option value="madinah" class="bg-emeraldDeep text-white">المدينة المنورة</option>
+            <option value="riyadh" class="bg-emeraldDeep text-white">الرياض</option>
+            <option value="jeddah" class="bg-emeraldDeep text-white">جدة</option>
+            <option value="dammam" class="bg-emeraldDeep text-white">الدمام</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6 Prayer Cards Grid -->
+      <div id="prayer-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Arabesque Section Separator -->
+    <div aria-hidden="true" class="flex items-center justify-center gap-4 py-1">
+      <span class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-goldRoyal/60 to-transparent"></span>
+      <svg class="w-6 h-6 text-goldRoyal/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/>
+        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+      </svg>
+      <span class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-goldRoyal/60 to-transparent"></span>
+    </div>
+
+    <!-- =====================================================================
+         3. CATEGORIZED COUNTDOWN TIMERS (RELIGIOUS, ACADEMIC & CUSTOM)
+    ====================================================================== -->
+    <section aria-labelledby="timers-heading" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 id="timers-heading" class="font-amiri text-2xl sm:text-3xl font-bold gold-gradient-text">
+            العدادات التنازلية للمناسبات والتقويم الدراسي
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/75 mt-0.5">
+            محدثة تلقائياً لعام 1448هـ / 2027م بتوقيت المملكة (UTC+3) مع إمكانية التعديل والمشاركة
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" role="tablist" aria-label="تصنيفات العدادات" class="flex flex-wrap gap-2">
+          <button type="button" role="tab" data-category="الكل" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            الكل
+          </button>
+          <button type="button" role="tab" data-category="المناسبات الدينية" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            المناسبات الدينية
+          </button>
+          <button type="button" role="tab" data-category="التقويم الدراسي" class="cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            التقويم الدراسي
+          </button>
+        </div>
+      </div>
+
+      <!-- Countdown Cards Grid -->
+      <div id="timers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 pb-8 text-center space-y-2">
+      <div class="flex items-center justify-center gap-3">
+        <span class="h-px w-16 bg-gradient-to-l from-goldRoyal/50 to-transparent"></span>
+        <span class="font-amiri text-goldLight text-base font-bold">✦ مواقيت — معتز الأسمري ✦</span>
+        <span class="h-px w-16 bg-gradient-to-r from-goldRoyal/50 to-transparent"></span>
+      </div>
+      <p class="text-xs text-emerald-100/60">
+        التوقيت الرسمي للمملكة العربية السعودية (UTC+3) • تقويم أم القرى
+      </p>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION BANNER
+  ====================================================================== -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-emeraldCard border border-goldRoyal/60 text-goldLight text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md transition-all"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- =====================================================================
+       MODAL 1: EDIT TIMER DATE/TIME (KSA UTC+3)
+  ====================================================================== -->
+  <div
+    id="edit-modal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edit-modal-title"
+  >
+    <div class="w-full max-w-md bg-gradient-to-b from-emeraldCard to-emeraldDeep border border-goldRoyal/45 rounded-3xl p-6 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="edit-modal-category" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-goldRoyal/15 text-goldLight border border-goldRoyal/30 mb-1.5"></span>
+          <h3 id="edit-modal-title" class="font-amiri text-xl sm:text-2xl font-bold text-white">تعديل الموعد</h3>
+        </div>
+        <button
+          id="close-edit-modal-btn"
+          type="button"
+          aria-label="إغلاق النافذة"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-goldLight transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="edit-timer-form" class="space-y-4">
+        <div>
+          <label for="edit-datetime-input" class="block text-sm font-bold text-emerald-100 mb-2">
+            التاريخ والوقت بالدقيقة (توقيت السعودية UTC+3)
+          </label>
+          <input
+            id="edit-datetime-input"
+            type="datetime-local"
+            required
+            class="w-full bg-emeraldDeep text-white border border-goldRoyal/35 focus:border-goldLight focus:outline-none rounded-xl px-3.5 py-3 text-sm tabular-nums"
+          />
+          <p id="official-date-hint" class="mt-2 text-xs text-goldLight/80 tabular-nums"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button
+            id="reset-single-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-goldRoyal/15 hover:bg-goldRoyal/25 border border-goldRoyal/40 text-goldLight text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            استعادة الضبط الرسمي
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="cancel-edit-modal-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-100 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              إلغاء
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-goldRoyal to-goldLight hover:brightness-105 text-emeraldDeep text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              حفظ التعديل
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: ADD CUSTOM COUNTDOWN TIMER
+  ====================================================================== -->
+  <div
+    id="add-modal"
+    class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-modal-title"
+  >
+    <div class="w-full max-w-md bg-gradient-to-b from-emeraldCard to-emeraldDeep border border-goldRoyal/45 rounded-3xl p-6 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-goldRoyal/15 text-goldLight border border-goldRoyal/30 mb-1.5">
+            عداد شخصي مخصص
+          </span>
+          <h3 id="add-modal-title" class="font-amiri text-xl sm:text-2xl font-bold text-white">إضافة عداد تنازلي جديد</h3>
+        </div>
+        <button
+          id="close-add-modal-btn"
+          type="button"
+          aria-label="إغلاق النافذة"
+          class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-goldLight transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="add-timer-form" class="space-y-4">
+        <div>
+          <label for="add-title-input" class="block text-sm font-bold text-emerald-100 mb-1.5">عنوان المناسبة أو الموعد</label>
+          <input
+            id="add-title-input"
+            type="text"
+            required
+            maxlength="60"
+            placeholder="مثال: موعد العمرة / حفل التخرج"
+            class="w-full bg-emeraldDeep text-white border border-goldRoyal/35 focus:border-goldLight focus:outline-none rounded-xl px-3.5 py-2.5 text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="add-category-select" class="block text-sm font-bold text-emerald-100 mb-1.5">التصنيف</label>
+          <select
+            id="add-category-select"
+            class="w-full bg-emeraldDeep text-white border border-goldRoyal/35 focus:border-goldLight focus:outline-none rounded-xl px-3.5 py-2.5 text-sm font-bold"
+          >
+            <option value="المناسبات الدينية">المناسبات الدينية</option>
+            <option value="التقويم الدراسي">التقويم الدراسي</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="add-datetime-input" class="block text-sm font-bold text-emerald-100 mb-1.5">
+            التاريخ والوقت (توقيت السعودية UTC+3)
+          </label>
+          <input
+            id="add-datetime-input"
+            type="datetime-local"
+            required
+            class="w-full bg-emeraldDeep text-white border border-goldRoyal/35 focus:border-goldLight focus:outline-none rounded-xl px-3.5 py-2.5 text-sm tabular-nums"
+          />
+        </div>
+
+        <div>
+          <label for="add-desc-input" class="block text-sm font-bold text-emerald-100 mb-1.5">وصف مختصر (اختياري)</label>
+          <input
+            id="add-desc-input"
+            type="text"
+            maxlength="110"
+            placeholder="ملاحظة إضافية تظهر أسفل العنوان"
+            class="w-full bg-emeraldDeep text-white border border-goldRoyal/35 focus:border-goldLight focus:outline-none rounded-xl px-3.5 py-2.5 text-sm"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            id="cancel-add-modal-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-emerald-100 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-goldRoyal to-goldLight hover:brightness-105 text-emeraldDeep text-xs sm:text-sm font-extrabold transition cursor-pointer"
+          >
+            إضافة العداد
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden textarea for safe clipboard fallback inside iFrames -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS, STORAGE KEYS & SAUDI CITIES (UTC+3)
+      // =========================================================================
+      const STORAGE_KEYS = {
+        CITY: 'mawaqit_royal_city_v2',
+        CATEGORY: 'mawaqit_royal_category_v2',
+        OVERRIDES: 'mawaqit_royal_overrides_v2',
+        CUSTOM_TIMERS: 'mawaqit_royal_custom_timers_v2'
+      };
+
+      const KSA_OFFSET_HOURS = 3;
+      const KSA_OFFSET_MS = KSA_OFFSET_HOURS * 60 * 60 * 1000;
+
+      // Supported Saudi Cities (defaulting to Abha)
+      const CITIES = {
+        abha:    { id: 'abha',    name: 'أبها',            lat: 18.2164, lng: 42.5053 },
+        makkah:  { id: 'makkah',  name: 'مكة المكرمة',     lat: 21.3891, lng: 39.8579 },
+        madinah: { id: 'madinah', name: 'المدينة المنورة', lat: 24.5247, lng: 39.5692 },
+        riyadh:  { id: 'riyadh',  name: 'الرياض',          lat: 24.7136, lng: 46.6753 },
+        jeddah:  { id: 'jeddah',  name: 'جدة',             lat: 21.4858, lng: 39.1925 },
+        dammam:  { id: 'dammam',  name: 'الدمام',          lat: 26.4207, lng: 50.0888 }
+      };
+
+      const PRAYER_DEFINITIONS = [
+        { key: 'fajr',    label: 'الفجر' },
+        { key: 'sunrise', label: 'الشروق' },
+        { key: 'dhuhr',   label: 'الظهر' },
+        { key: 'asr',     label: 'العصر' },
+        { key: 'maghrib', label: 'المغرب' },
+        { key: 'isha',    label: 'العشاء' }
+      ];
+
+      function toKsaEpoch(y, m, d, h = 0, min = 0, sec = 0) {
+        return Date.UTC(y, m - 1, d, h - KSA_OFFSET_HOURS, min, sec);
+      }
+
+      /**
+       * Automatically ensures each official milestone target is strictly in the future
+       * relative to current KSA date (December 2026 -> 2027 / 1448H-1449H milestones),
+       * rolling forward by 1 Gregorian year (~354 days for Hijri or 365 for academic) if ever passed.
+       */
+      function resolveFutureKsaEpoch(baseYear, month, day, hour, minute, isHijriLunar = false) {
+        const nowMs = Date.now();
+        let target = toKsaEpoch(baseYear, month, day, hour, minute, 0);
+        let step = 0;
+        while (target <= nowMs && step < 10) {
+          step += 1;
+          if (isHijriLunar) {
+            // Advance ~354.367 days per Hijri year if a future cycle is needed
+            target += Math.round(354.367 * 24 * 60 * 60 * 1000);
+          } else {
+            target = toKsaEpoch(baseYear + step, month, day, hour, minute, 0);
+          }
+        }
+        return target;
+      }
+
+      function buildOfficialTimers() {
+        // Anchor baseline around December 2026 (1448H) -> upcoming 2027 / 1448H-1449H events
+        const anchorYear = Math.max(2027, new Date(Date.now() + KSA_OFFSET_MS).getUTCFullYear() + (new Date(Date.now() + KSA_OFFSET_MS).getUTCMonth() >= 7 ? 1 : 0));
+
+        return [
+          {
+            id: 'rel-ramadan-1448',
+            title: 'شهر رمضان المبارك',
+            category: 'المناسبات الدينية',
+            hijriBadge: '1 رمضان 1448هـ',
+            description: 'العد التنازلي لاستقبال شهر الصيام والقيام والقرآن وفق تقويم أم القرى.',
+            startAnchorTimestamp: toKsaEpoch(2026, 3, 20, 0, 0, 0),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 2, 8, 0, 0, true),
+            isCustom: false
+          },
+          {
+            id: 'rel-eid-fitr-1448',
+            title: 'عيد الفطر المبارك',
+            category: 'المناسبات الدينية',
+            hijriBadge: '1 شوال 1448هـ',
+            description: 'العد التنازلي لحلول عيد الفطر السعيد أعاده الله علينا بالخير واليُمن والبركات.',
+            startAnchorTimestamp: toKsaEpoch(2026, 3, 20, 0, 0, 0),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 3, 10, 0, 0, true),
+            isCustom: false
+          },
+          {
+            id: 'rel-eid-adha-1448',
+            title: 'عيد الأضحى المبارك',
+            category: 'المناسبات الدينية',
+            hijriBadge: '10 ذو الحجة 1448هـ',
+            description: 'العد التنازلي ليوم النحر وعيد الأضحى المبارك بتوقيت مكة المكرمة.',
+            startAnchorTimestamp: toKsaEpoch(2026, 5, 27, 0, 0, 0),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 5, 17, 0, 0, true),
+            isCustom: false
+          },
+          {
+            id: 'edu-midyear-break-1448',
+            title: 'إجازة منتصف العام الدراسي ونهاية الفصل الأول',
+            category: 'التقويم الدراسي',
+            hijriBadge: 'رجب 1448هـ',
+            description: 'موعد بداية إجازة منتصف العام الدراسي للطلاب والطالبات في المملكة.',
+            startAnchorTimestamp: toKsaEpoch(2026, 8, 23, 7, 0, 0),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 1, 7, 13, 0, false),
+            isCustom: false
+          },
+          {
+            id: 'edu-year-end-1448',
+            title: 'موعد انتهاء الدراسة وبداية إجازة نهاية العام',
+            category: 'التقويم الدراسي',
+            hijriBadge: 'ذو الحجة 1448هـ',
+            description: 'ختام العام الدراسي وبداية الإجازة الصيفية للطلاب والكادر التعليمي.',
+            startAnchorTimestamp: toKsaEpoch(2026, 8, 23, 7, 0, 0),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 6, 17, 13, 0, false),
+            isCustom: false
+          },
+          {
+            id: 'edu-new-year-1449',
+            title: 'بداية العام الدراسي الجديد 1449هـ',
+            category: 'التقويم الدراسي',
+            hijriBadge: 'ربيع الأول 1449هـ',
+            description: 'عودة الطلاب والطالبات إلى مقاعد الدراسة لانطلاق العام الدراسي الجديد.',
+            startAnchorTimestamp: toKsaEpoch(2027, 6, 17, 13, 0, 0),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 8, 22, 7, 0, false),
+            isCustom: false
+          }
+        ];
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE & STORAGE PERSISTENCE
+      // =========================================================================
+      const state = {
+        officialTimers: buildOfficialTimers(),
+        customTimers: [],
+        overrides: {},
+        selectedCategory: 'الكل',
+        selectedCity: 'abha',
+        editingTimerId: null
+      };
+
+      function getAllTimers() {
+        return [...state.officialTimers, ...state.customTimers];
+      }
+
+      function loadStateFromStorage() {
+        try {
+          const savedCity = localStorage.getItem(STORAGE_KEYS.CITY);
+          if (savedCity && CITIES[savedCity]) {
+            state.selectedCity = savedCity;
+          }
+
+          const savedCat = localStorage.getItem(STORAGE_KEYS.CATEGORY);
+          const validCats = ['الكل', 'المناسبات الدينية', 'التقويم الدراسي'];
+          if (savedCat && validCats.includes(savedCat)) {
+            state.selectedCategory = savedCat;
+          }
+
+          const savedCustomRaw = localStorage.getItem(STORAGE_KEYS.CUSTOM_TIMERS);
+          if (savedCustomRaw) {
+            const parsedCustom = JSON.parse(savedCustomRaw);
+            if (Array.isArray(parsedCustom)) {
+              state.customTimers = parsedCustom
+                .filter(item => item && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.officialTimestamp === 'number')
+                .map(item => ({
+                  ...item,
+                  isCustom: true
+                }));
+            }
+          }
+
+          const savedOverridesRaw = localStorage.getItem(STORAGE_KEYS.OVERRIDES);
+          if (savedOverridesRaw) {
+            const parsed = JSON.parse(savedOverridesRaw);
+            if (parsed && typeof parsed === 'object') {
+              const validIds = new Set(getAllTimers().map(t => t.id));
+              const clean = {};
+              for (const [k, v] of Object.entries(parsed)) {
+                if (validIds.has(k) && typeof v === 'number' && Number.isFinite(v)) {
+                  clean[k] = v;
+                }
+              }
+              state.overrides = clean;
+            }
+          }
+        } catch (err) {
+          console.error('Error loading persisted state:', err);
+        }
+      }
+
+      function saveOverrides() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.OVERRIDES, JSON.stringify(state.overrides));
+        } catch (err) {
+          console.error('Error saving overrides:', err);
+        }
+      }
+
+      function saveCustomTimers() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_TIMERS, JSON.stringify(state.customTimers));
+        } catch (err) {
+          console.error('Error saving custom timers:', err);
+        }
+      }
+
+      function saveCity(cityId) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CITY, cityId);
+        } catch (err) {
+          console.error('Error saving city:', err);
+        }
+      }
+
+      function saveCategory(category) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CATEGORY, category);
+        } catch (err) {
+          console.error('Error saving category:', err);
+        }
+      }
+
+      function getEffectiveTimestamp(timer) {
+        return Object.prototype.hasOwnProperty.call(state.overrides, timer.id)
+          ? state.overrides[timer.id]
+          : timer.officialTimestamp;
+      }
+
+      function isTimerOverridden(timerId) {
+        return Object.prototype.hasOwnProperty.call(state.overrides, timerId);
+      }
+
+      // =========================================================================
+      // 3. SAUDI TIME (UTC+3), HIJRI & GREGORIAN DATE UTILITIES
+      // =========================================================================
+      function getKsaParts(dateObj) {
+        const shifted = new Date(dateObj.getTime() + KSA_OFFSET_MS);
+        return {
+          year: shifted.getUTCFullYear(),
+          month: shifted.getUTCMonth() + 1,
+          day: shifted.getUTCDate(),
+          hours: shifted.getUTCHours(),
+          minutes: shifted.getUTCMinutes(),
+          seconds: shifted.getUTCSeconds()
+        };
+      }
+
+      function pad2(n) {
+        return String(Math.floor(Math.abs(n))).padStart(2, '0');
+      }
+
+      function formatKsaClock(dateObj) {
+        const p = getKsaParts(dateObj);
+        const period = p.hours >= 12 ? 'PM' : 'AM';
+        const h12 = p.hours % 12 === 0 ? 12 : p.hours % 12;
+        return `${pad2(h12)}:${pad2(p.minutes)}:${pad2(p.seconds)} ${period}`;
+      }
+
+      function formatHijriUmmAlQura(dateObj) {
+        try {
+          return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+            timeZone: 'Asia/Riyadh',
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(dateObj) + ' هـ';
+        } catch (_) {
+          return 'تقويم أم القرى الهجري';
+        }
+      }
+
+      function formatShortHijri(epochMs) {
+        try {
+          return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+            timeZone: 'Asia/Riyadh',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(new Date(epochMs)) + ' هـ';
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function formatGregorianKsa(dateObj) {
+        try {
+          return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+            timeZone: 'Asia/Riyadh',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(dateObj) + ' م';
+        } catch (_) {
+          const p = getKsaParts(dateObj);
+          return `${p.year}/${pad2(p.month)}/${pad2(p.day)} م`;
+        }
+      }
+
+      function formatKsaDateTimeReadable(epochMs) {
+        const d = new Date(epochMs);
+        try {
+          return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+            timeZone: 'Asia/Riyadh',
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          }).format(d);
+        } catch (_) {
+          const p = getKsaParts(d);
+          return `${p.year}-${pad2(p.month)}-${pad2(p.day)} ${pad2(p.hours)}:${pad2(p.minutes)}`;
+        }
+      }
+
+      function toKsaDateTimeLocalValue(epochMs) {
+        const p = getKsaParts(new Date(epochMs));
+        return `${p.year}-${pad2(p.month)}-${pad2(p.day)}T${pad2(p.hours)}:${pad2(p.minutes)}`;
+      }
+
+      function fromKsaDateTimeLocalValue(valueStr) {
+        if (!valueStr || typeof valueStr !== 'string') return NaN;
+        const m = valueStr.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+        if (!m) return NaN;
+        return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - KSA_OFFSET_HOURS, Number(m[5]), 0);
+      }
+
+      // =========================================================================
+      // 4. PRAYER TIMES CALCULATION (UMM AL-QURA CONVENTION, UTC+3)
+      // =========================================================================
+      function toRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function toDeg(rad) {
+        return (rad * 180) / Math.PI;
+      }
+
+      function julianDay(year, month, day) {
+        let y = year;
+        let m = month;
+        if (m <= 2) {
+          y -= 1;
+          m += 12;
+        }
+        const a = Math.floor(y / 100);
+        const b = 2 - a + Math.floor(a / 4);
+        return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + b - 1524.5;
+      }
+
+      function normalizeHours(h) {
+        return ((h % 24) + 24) % 24;
+      }
+
+      function calculatePrayerHoursForDate(ksaDateParts, lat, lng) {
+        const jd = julianDay(ksaDateParts.year, ksaDateParts.month, ksaDateParts.day) - lng / 360;
+        const d = jd - 2451545.0;
+
+        const g = (357.529 + 0.98560028 * d) % 360;
+        const q = (280.459 + 0.98564736 * d) % 360;
+        const L = (q + 1.915 * Math.sin(toRad(g)) + 0.020 * Math.sin(toRad(2 * g))) % 360;
+        const obliquity = 23.439 - 0.00000036 * d;
+
+        const raRad = Math.atan2(Math.cos(toRad(obliquity)) * Math.sin(toRad(L)), Math.cos(toRad(L)));
+        const raHours = normalizeHours(toDeg(raRad) / 15);
+        const declDeg = toDeg(Math.asin(Math.sin(toRad(obliquity)) * Math.sin(toRad(L))));
+
+        let eqShift = normalizeHours(q / 15) - raHours;
+        if (eqShift > 12) eqShift -= 24;
+        if (eqShift < -12) eqShift += 24;
+
+        const noon = 12 + KSA_OFFSET_HOURS - lng / 15 - eqShift;
+
+        const hourAngleForZenith = (zenithDeg) => {
+          const cosH =
+            (Math.cos(toRad(zenithDeg)) - Math.sin(toRad(lat)) * Math.sin(toRad(declDeg))) /
+            (Math.cos(toRad(lat)) * Math.cos(toRad(declDeg)));
+          return toDeg(Math.acos(Math.min(1, Math.max(-1, cosH)))) / 15;
+        };
+
+        // Shafi'i / Standard Asr shadow factor = 1
+        const shadowFactor = 1 + Math.tan(toRad(Math.abs(lat - declDeg)));
+        const asrAltDeg = toDeg(Math.atan(1 / shadowFactor));
+        const asrHA = hourAngleForZenith(90 - asrAltDeg);
+
+        // Umm al-Qura convention: Fajr 18.5°, Isha 90 mins after Maghrib
+        const fajr = noon - hourAngleForZenith(90 + 18.5);
+        const sunrise = noon - hourAngleForZenith(90.833);
+        const dhuhr = noon;
+        const asr = noon + asrHA;
+        const maghrib = noon + hourAngleForZenith(90.833);
+        const isha = maghrib + 1.5;
+
+        return { fajr, sunrise, dhuhr, asr, maghrib, isha };
+      }
+
+      function ksaDayHourToEpoch(year, month, day, hourFloat) {
+        const totalSeconds = Math.round(hourFloat * 3600);
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        return Date.UTC(year, month - 1, day, h - KSA_OFFSET_HOURS, m, s);
+      }
+
+      function formatShortPrayerTime(epochMs) {
+        try {
+          return new Intl.DateTimeFormat('ar-SA', {
+            timeZone: 'Asia/Riyadh',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          }).format(new Date(epochMs));
+        } catch (_) {
+          const p = getKsaParts(new Date(epochMs));
+          const period = p.hours >= 12 ? 'م' : 'ص';
+          const h12 = p.hours % 12 === 0 ? 12 : p.hours % 12;
+          return `${pad2(h12)}:${pad2(p.minutes)} ${period}`;
+        }
+      }
+
+      function formatDurationHMS(diffMs) {
+        const clamped = Math.max(0, Math.floor(diffMs / 1000));
+        const hours = Math.floor(clamped / 3600);
+        const minutes = Math.floor((clamped % 3600) / 60);
+        const seconds = clamped % 60;
+        return `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+      }
+
+      // =========================================================================
+      // 5. DOM REFERENCES, TOAST & CLIPBOARD SHARE
+      // =========================================================================
+      const dom = {
+        saudiClock: document.getElementById('saudi-clock'),
+        hijriDate: document.getElementById('hijri-date'),
+        gregorianDate: document.getElementById('gregorian-date'),
+        overrideBanner: document.getElementById('override-banner'),
+        resetAllBtn: document.getElementById('reset-all-btn'),
+        openAddModalBtn: document.getElementById('open-add-modal-btn'),
+        citySelect: document.getElementById('prayer-city-select'),
+        nextPrayerCountdown: document.getElementById('next-prayer-countdown'),
+        prayerGrid: document.getElementById('prayer-grid'),
+        categoryTabs: document.querySelectorAll('.cat-tab'),
+        timersGrid: document.getElementById('timers-grid'),
+        toastBanner: document.getElementById('toast-banner'),
+        clipboardHelper: document.getElementById('clipboard-helper'),
+
+        // Edit Modal
+        editModal: document.getElementById('edit-modal'),
+        editModalTitle: document.getElementById('edit-modal-title'),
+        editModalCategory: document.getElementById('edit-modal-category'),
+        editTimerForm: document.getElementById('edit-timer-form'),
+        editDatetimeInput: document.getElementById('edit-datetime-input'),
+        officialDateHint: document.getElementById('official-date-hint'),
+        closeEditModalBtn: document.getElementById('close-edit-modal-btn'),
+        cancelEditModalBtn: document.getElementById('cancel-edit-modal-btn'),
+        resetSingleBtn: document.getElementById('reset-single-btn'),
+
+        // Add Custom Timer Modal
+        addModal: document.getElementById('add-modal'),
+        addTimerForm: document.getElementById('add-timer-form'),
+        addTitleInput: document.getElementById('add-title-input'),
+        addCategorySelect: document.getElementById('add-category-select'),
+        addDatetimeInput: document.getElementById('add-datetime-input'),
+        addDescInput: document.getElementById('add-desc-input'),
+        closeAddModalBtn: document.getElementById('close-add-modal-btn'),
+        cancelAddModalBtn: document.getElementById('cancel-add-modal-btn')
+      };
+
+      let toastTimerId = null;
+      function showToast(message) {
+        dom.toastBanner.textContent = message;
+        dom.toastBanner.classList.remove('hidden');
+        if (toastTimerId) clearTimeout(toastTimerId);
+        toastTimerId = setTimeout(() => {
+          dom.toastBanner.classList.add('hidden');
+        }, 3200);
+      }
+
+      function copyTextSafely(text) {
+        try {
+          dom.clipboardHelper.value = text;
+          dom.clipboardHelper.classList.remove('sr-only');
+          dom.clipboardHelper.select();
+          dom.clipboardHelper.setSelectionRange(0, 99999);
+          const success = document.execCommand('copy');
+          dom.clipboardHelper.classList.add('sr-only');
+          if (success) {
+            showToast('تم نسخ تفاصيل العداد والوقت المتبقي بنجاح');
+            return;
+          }
+        } catch (_) {
+          dom.clipboardHelper.classList.add('sr-only');
+        }
+        showToast('تعذّر النسخ التلقائي، يرجى المحاولة مرة أخرى');
+      }
+
+      // =========================================================================
+      // 6. MODALS OPEN / CLOSE LOGIC
+      // =========================================================================
+      function openEditModal(timerId) {
+        const timer = getAllTimers().find(t => t.id === timerId);
+        if (!timer) return;
+
+        state.editingTimerId = timerId;
+        const effectiveTs = getEffectiveTimestamp(timer);
+
+        dom.editModalTitle.textContent = timer.title;
+        dom.editModalCategory.textContent = timer.category;
+        dom.editDatetimeInput.value = toKsaDateTimeLocalValue(effectiveTs);
+        dom.officialDateHint.textContent = `الموعد الرسمي المعتمد: ${formatKsaDateTimeReadable(timer.officialTimestamp)} (UTC+3)`;
+
+        dom.editModal.classList.remove('hidden');
+        dom.editModal.classList.add('flex');
+        dom.editDatetimeInput.focus();
+      }
+
+      function closeEditModal() {
+        state.editingTimerId = null;
+        dom.editModal.classList.add('hidden');
+        dom.editModal.classList.remove('flex');
+      }
+
+      function openAddModal() {
+        const defaultFuture = Date.now() + 7 * 24 * 60 * 60 * 1000;
+        dom.addTitleInput.value = '';
+        dom.addDescInput.value = '';
+        dom.addCategorySelect.value = 'المناسبات الدينية';
+        dom.addDatetimeInput.value = toKsaDateTimeLocalValue(defaultFuture);
+
+        dom.addModal.classList.remove('hidden');
+        dom.addModal.classList.add('flex');
+        dom.addTitleInput.focus();
+      }
+
+      function closeAddModal() {
+        dom.addModal.classList.add('hidden');
+        dom.addModal.classList.remove('flex');
+      }
+
+      // =========================================================================
+      // 7. RENDERING FUNCTIONS
+      // =========================================================================
+      function renderClockAndDates(now) {
+        dom.saudiClock.textContent = formatKsaClock(now);
+        dom.hijriDate.textContent = formatHijriUmmAlQura(now);
+        dom.gregorianDate.textContent = formatGregorianKsa(now);
+
+        const overrideCount = Object.keys(state.overrides).length;
+        const customCount = state.customTimers.length;
+
+        if (overrideCount > 0 || customCount > 0) {
+          const parts = [];
+          if (overrideCount > 0) parts.push(`(${overrideCount}) موعد معدّل يدوياً`);
+          if (customCount > 0) parts.push(`(${customCount}) عداد مخصص`);
+          dom.overrideBanner.innerHTML = `
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-goldLight"></span>
+            <span class="text-goldLight font-bold">الحالة المحفوظة: ${parts.join(' • ')}.</span>
+          `;
+        } else {
+          dom.overrideBanner.innerHTML = `
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>جميع العدادات تعمل وفق الضبط الرسمي المعتمد.</span>
+          `;
+        }
+      }
+
+      function renderPrayers(now) {
+        const city = CITIES[state.selectedCity] || CITIES.abha;
+        const ksaNow = getKsaParts(now);
+        const todayHours = calculatePrayerHoursForDate(ksaNow, city.lat, city.lng);
+
+        const todayPrayers = PRAYER_DEFINITIONS.map(def => ({
+          key: def.key,
+          label: def.label,
+          epochMs: ksaDayHourToEpoch(ksaNow.year, ksaNow.month, ksaNow.day, todayHours[def.key]),
+          isTomorrow: false
+        }));
+
+        let nextPrayer = todayPrayers.find(p => p.epochMs > now.getTime());
+        if (!nextPrayer) {
+          const tomorrowShifted = new Date(Date.UTC(ksaNow.year, ksaNow.month - 1, ksaNow.day + 1));
+          const tParts = {
+            year: tomorrowShifted.getUTCFullYear(),
+            month: tomorrowShifted.getUTCMonth() + 1,
+            day: tomorrowShifted.getUTCDate()
+          };
+          const tomorrowHours = calculatePrayerHoursForDate(tParts, city.lat, city.lng);
+          nextPrayer = {
+            key: 'fajr',
+            label: 'الفجر (غداً)',
+            epochMs: ksaDayHourToEpoch(tParts.year, tParts.month, tParts.day, tomorrowHours.fajr),
+            isTomorrow: true
+          };
+        }
+
+        const remainingMs = Math.max(0, nextPrayer.epochMs - now.getTime());
+        dom.nextPrayerCountdown.textContent =
+          `الصلاة القادمة في ${city.name}: ${nextPrayer.label} — المتبقي للأذان ${formatDurationHMS(remainingMs)}`;
+
+        dom.prayerGrid.innerHTML = todayPrayers.map(p => {
+          const isNextCard = !nextPrayer.isTomorrow && p.key === nextPrayer.key;
+          return `
+            <div class="relative rounded-2xl p-3.5 sm:p-4 text-center border transition ${
+              isNextCard
+                ? 'bg-gradient-to-b from-goldRoyal/25 to-emeraldDeep/95 border-goldLight gold-glow-active'
+                : 'bg-emeraldDeep/80 border-goldRoyal/20 hover:border-goldRoyal/40'
+            }">
+              <div class="text-xs sm:text-sm font-bold ${isNextCard ? 'text-goldLight' : 'text-emerald-100/85'} mb-1">
+                ${p.label}
+                ${
+                  isNextCard
+                    ? '<span class="block text-[11px] font-extrabold text-goldLight mt-0.5">✦ الصلاة القادمة ✦</span>'
+                    : ''
+                }
+              </div>
+              <div class="text-base sm:text-lg font-extrabold text-white tabular-nums">
+                ${formatShortPrayerTime(p.epochMs)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderCategoryTabs() {
+        dom.categoryTabs.forEach(btn => {
+          const cat = btn.getAttribute('data-category');
+          const active = cat === state.selectedCategory;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = `cat-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+            active
+              ? 'bg-gradient-to-l from-goldRoyal to-goldLight text-emeraldDeep shadow-lg shadow-goldRoyal/20'
+              : 'bg-emeraldCard/80 text-emerald-100 hover:bg-emeraldSoft border border-goldRoyal/25'
+          }`;
+        });
+      }
+
+      function formatCountdownBreakdown(diffMs) {
+        const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+        return { days, hours, minutes, seconds };
+      }
+
+      function computeProgressPercentage(timer, targetMs, nowMs) {
+        const startMs = timer.startAnchorTimestamp || (targetMs - 180 * 24 * 60 * 60 * 1000);
+        const span = Math.max(1, targetMs - startMs);
+        const elapsed = Math.min(span, Math.max(0, nowMs - startMs));
+        return Math.min(100, Math.max(4, Math.round((elapsed / span) * 100)));
+      }
+
+      function renderTimers(now) {
+        const all = getAllTimers();
+        const filtered = state.selectedCategory === 'الكل'
+          ? all
+          : all.filter(t => t.category === state.selectedCategory);
+
+        if (filtered.length === 0) {
+          dom.timersGrid.innerHTML = `
+            <div class="col-span-full bg-emeraldCard/80 border border-goldRoyal/30 rounded-3xl p-8 text-center text-emerald-100/80">
+              لا توجد عدادات ضمن هذا التصنيف حالياً.
+            </div>
+          `;
+          return;
+        }
+
+        const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+        const nowMs = now.getTime();
+
+        dom.timersGrid.innerHTML = filtered.map(timer => {
+          const targetMs = getEffectiveTimestamp(timer);
+          const diffMs = targetMs - nowMs;
+          const isStarted = diffMs <= 0;
+          const isImminent = !isStarted && diffMs < TWENTY_FOUR_HOURS_MS;
+          const customEdited = isTimerOverridden(timer.id);
+          const progressPct = isStarted ? 100 : computeProgressPercentage(timer, targetMs, nowMs);
+
+          const cardFrameClass = isStarted
+            ? 'border-goldLight bg-gradient-to-b from-goldRoyal/20 via-emeraldCard/95 to-emeraldDeep/95 gold-glow-active'
+            : isImminent
+              ? 'border-goldLight/90 bg-gradient-to-b from-amber-500/15 via-emeraldCard/95 to-emeraldDeep/95 gold-glow-active'
+              : 'border-goldRoyal/30 bg-gradient-to-b from-emeraldCard/95 to-emeraldDeep/95 hover:border-goldRoyal/55';
+
+          let statusBadge = '';
+          if (isStarted) {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-goldRoyal/25 text-goldLight border border-goldLight/50">✦ حلّ الموعد المبارك</span>`;
+          } else if (isImminent) {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-400/20 text-amber-200 border border-amber-300/45">قريباً جداً</span>`;
+          } else {
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emeraldSoft/80 text-emerald-200 border border-emerald-400/25">قيد العد التنازلي</span>`;
+          }
+
+          const modeBadge = customEdited
+            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/35">معدّل يدوياً</span>`
+            : timer.isCustom
+              ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-goldRoyal/15 text-goldLight border border-goldRoyal/30">مخصص</span>`
+              : `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/5 text-emerald-100/75 border border-white/10">الضبط الرسمي</span>`;
+
+          const targetHijriText = timer.hijriBadge && !customEdited
+            ? timer.hijriBadge
+            : formatShortHijri(targetMs);
+          const targetGregorianText = formatKsaDateTimeReadable(targetMs);
+
+          let timerBodyHtml = '';
+          if (isStarted) {
+            const celebrationMsg = timer.category === 'المناسبات الدينية'
+              ? 'مبارك عليكم حلول المناسبة'
+              : 'بدأ الموعد الآن';
+            timerBodyHtml = `
+              <div class="my-4 p-4 rounded-2xl bg-goldRoyal/15 border border-goldLight/45 text-center space-y-1">
+                <div class="font-amiri text-2xl font-bold text-goldLight">✦ ${celebrationMsg} ✦</div>
+                <div class="text-xs text-emerald-100/85 tabular-nums">${targetHijriText} • ${targetGregorianText}</div>
+              </div>
+            `;
+          } else {
+            const parts = formatCountdownBreakdown(diffMs);
+            timerBodyHtml = `
+              <div class="my-4 grid grid-cols-4 gap-2 text-center" dir="ltr">
+                <div class="bg-emeraldDeep/90 border border-goldRoyal/25 rounded-2xl py-2.5 px-1">
+                  <div class="text-lg sm:text-2xl font-extrabold text-white tabular-nums">${pad2(parts.days)}</div>
+                  <div class="text-[11px] font-bold text-goldLight/80 mt-0.5">يوم</div>
+                </div>
+                <div class="bg-emeraldDeep/90 border border-goldRoyal/25 rounded-2xl py-2.5 px-1">
+                  <div class="text-lg sm:text-2xl font-extrabold text-goldLight tabular-nums">${pad2(parts.hours)}</div>
+                  <div class="text-[11px] font-bold text-goldLight/80 mt-0.5">ساعة</div>
+                </div>
+                <div class="bg-emeraldDeep/90 border border-goldRoyal/25 rounded-2xl py-2.5 px-1">
+                  <div class="text-lg sm:text-2xl font-extrabold text-goldLight tabular-nums">${pad2(parts.minutes)}</div>
+                  <div class="text-[11px] font-bold text-goldLight/80 mt-0.5">دقيقة</div>
+                </div>
+                <div class="bg-emeraldDeep/90 border border-goldRoyal/25 rounded-2xl py-2.5 px-1">
+                  <div class="text-lg sm:text-2xl font-extrabold text-emerald-300 tabular-nums">${pad2(parts.seconds)}</div>
+                  <div class="text-[11px] font-bold text-goldLight/80 mt-0.5">ثانية</div>
+                </div>
+              </div>
+
+              <!-- Target Dates & Visual Progress Bar -->
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1 text-xs text-emerald-100/80">
+                  <span class="font-bold text-goldLight">${targetHijriText}</span>
+                  <span class="tabular-nums">${targetGregorianText}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-emeraldDeep border border-goldRoyal/20 overflow-hidden">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-l from-goldLight via-goldRoyal to-emerald-400 transition-all duration-500"
+                    style="width: ${progressPct}%"
+                  ></div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="relative overflow-hidden rounded-3xl p-5 sm:p-6 border ${cardFrameClass} flex flex-col justify-between shadow-xl transition">
+              <div>
+                <!-- Top Badges Row -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-goldRoyal/15 text-goldLight border border-goldRoyal/30">
+                    ${timer.category}
+                  </span>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${modeBadge}
+                    ${statusBadge}
+                  </div>
+                </div>
+
+                <!-- Title & Description -->
+                <h3 class="font-amiri text-xl sm:text-2xl font-bold text-white mb-1">${timer.title}</h3>
+                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">${timer.description || ''}</p>
+
+                ${timerBodyHtml}
+              </div>
+
+              <!-- Card Footer Action Buttons -->
+              <div class="mt-4 pt-3.5 border-t border-goldRoyal/20 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-edit-id="${timer.id}"
+                  class="edit-timer-btn flex-1 py-2 px-3 rounded-xl bg-emeraldSoft/70 hover:bg-emeraldSoft active:scale-[0.99] border border-goldRoyal/30 text-xs font-bold text-white transition cursor-pointer"
+                >
+                  تعديل الموعد
+                </button>
+
+                <button
+                  type="button"
+                  data-share-id="${timer.id}"
+                  class="share-timer-btn py-2 px-3 rounded-xl bg-goldRoyal/15 hover:bg-goldRoyal/25 active:scale-[0.99] border border-goldRoyal/35 text-xs font-bold text-goldLight transition cursor-pointer"
+                  title="نسخ ومشاركة الوقت المتبقي"
+                >
+                  مشاركة
+                </button>
+
+                ${
+                  customEdited
+                    ? `<button
+                        type="button"
+                        data-reset-id="${timer.id}"
+                        class="reset-single-card-btn py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-xs font-bold text-amber-200 transition cursor-pointer"
+                      >
+                        استعادة
+                      </button>`
+                    : ''
+                }
+
+                ${
+                  timer.isCustom
+                    ? `<button
+                        type="button"
+                        data-delete-id="${timer.id}"
+                        class="delete-custom-btn py-2 px-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-xs font-bold text-red-200 transition cursor-pointer"
+                        title="حذف العداد المخصص"
+                      >
+                        حذف
+                      </button>`
+                    : ''
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        const now = new Date();
+        renderClockAndDates(now);
+        renderPrayers(now);
+        renderCategoryTabs();
+        renderTimers(now);
+      }
+
+      // =========================================================================
+      // 8. EVENT LISTENERS & INITIALIZATION
+      // =========================================================================
+      function bindEvents() {
+        // City switcher
+        dom.citySelect.addEventListener('change', (e) => {
+          state.selectedCity = e.target.value;
+          saveCity(state.selectedCity);
+          renderPrayers(new Date());
+          const cityName = (CITIES[state.selectedCity] && CITIES[state.selectedCity].name) || '';
+          showToast(`تم اختيار مدينة ${cityName} لحساب مواقيت الصلاة`);
+        });
+
+        // Category tabs
+        dom.categoryTabs.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cat = btn.getAttribute('data-category');
+            if (cat) {
+              state.selectedCategory = cat;
+              saveCategory(cat);
+              renderCategoryTabs();
+              renderTimers(new Date());
+            }
+          });
+        });
+
+        // Delegated actions inside timers grid (Edit / Share / Reset / Delete)
+        dom.timersGrid.addEventListener('click', (e) => {
+          const editBtn = e.target.closest('.edit-timer-btn');
+          if (editBtn) {
+            openEditModal(editBtn.getAttribute('data-edit-id'));
+            return;
+          }
+
+          const shareBtn = e.target.closest('.share-timer-btn');
+          if (shareBtn) {
+            const id = shareBtn.getAttribute('data-share-id');
+            const timer = getAllTimers().find(t => t.id === id);
+            if (!timer) return;
+
+            const targetMs = getEffectiveTimestamp(timer);
+            const diffMs = targetMs - Date.now();
+            const hijriStr = timer.hijriBadge && !isTimerOverridden(timer.id)
+              ? timer.hijriBadge
+              : formatShortHijri(targetMs);
+
+            let shareSummary = '';
+            if (diffMs <= 0) {
+              shareSummary = `✦ مواقيت — معتز الأسمري ✦\n${timer.title} (${hijriStr})\nالحالة: حلّ الموعد الآن بتوقيت السعودية (UTC+3).`;
+            } else {
+              const p = formatCountdownBreakdown(diffMs);
+              shareSummary = `✦ مواقيت — معتز الأسمري ✦\nالمتبقي على «${timer.title}» (${hijriStr}):\n${p.days} يوم، ${p.hours} ساعة، ${p.minutes} دقيقة، و${p.seconds} ثانية (بتوقيت السعودية UTC+3).`;
+            }
+            copyTextSafely(shareSummary);
+            return;
+          }
+
+          const resetBtn = e.target.closest('.reset-single-card-btn');
+          if (resetBtn) {
+            const id = resetBtn.getAttribute('data-reset-id');
+            if (id && Object.prototype.hasOwnProperty.call(state.overrides, id)) {
+              delete state.overrides[id];
+              saveOverrides();
+              renderAll();
+              showToast('تمت استعادة الضبط الرسمي للموعد');
+            }
+            return;
+          }
+
+          const deleteBtn = e.target.closest('.delete-custom-btn');
+          if (deleteBtn) {
+            const id = deleteBtn.getAttribute('data-delete-id');
+            state.customTimers = state.customTimers.filter(t => t.id !== id);
+            if (Object.prototype.hasOwnProperty.call(state.overrides, id)) {
+              delete state.overrides[id];
+              saveOverrides();
+            }
+            saveCustomTimers();
+            renderAll();
+            showToast('تم حذف العداد المخصص');
+          }
+        });
+
+        // Reset all overrides
+        dom.resetAllBtn.addEventListener('click', () => {
+          state.overrides = {};
+          saveOverrides();
+          renderAll();
+          showToast('تمت استعادة جميع المواعيد إلى الضبط الرسمي');
+        });
+
+        // Edit modal controls
+        dom.closeEditModalBtn.addEventListener('click', closeEditModal);
+        dom.cancelEditModalBtn.addEventListener('click', closeEditModal);
+        dom.editModal.addEventListener('click', (e) => {
+          if (e.target === dom.editModal) closeEditModal();
+        });
+
+        dom.resetSingleBtn.addEventListener('click', () => {
+          if (!state.editingTimerId) return;
+          const timer = getAllTimers().find(t => t.id === state.editingTimerId);
+          if (!timer) return;
+
+          delete state.overrides[timer.id];
+          saveOverrides();
+          renderAll();
+          closeEditModal();
+          showToast(`تمت استعادة الضبط الرسمي لـ «${timer.title}»`);
+        });
+
+        dom.editTimerForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!state.editingTimerId) return;
+
+          const parsedEpoch = fromKsaDateTimeLocalValue(dom.editDatetimeInput.value);
+          if (!Number.isFinite(parsedEpoch)) {
+            showToast('يرجى إدخال تاريخ ووقت صحيحين');
+            return;
+          }
+
+          const timer = getAllTimers().find(t => t.id === state.editingTimerId);
+          if (!timer) return;
+
+          state.overrides[timer.id] = parsedEpoch;
+          saveOverrides();
+          renderAll();
+          closeEditModal();
+          showToast(`تم حفظ تعديل «${timer.title}» بتوقيت السعودية`);
+        });
+
+        // Add custom timer modal controls
+        dom.openAddModalBtn.addEventListener('click', openAddModal);
+        dom.closeAddModalBtn.addEventListener('click', closeAddModal);
+        dom.cancelAddModalBtn.addEventListener('click', closeAddModal);
+        dom.addModal.addEventListener('click', (e) => {
+          if (e.target === dom.addModal) closeAddModal();
+        });
+
+        dom.addTimerForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = dom.addTitleInput.value.trim();
+          const category = dom.addCategorySelect.value;
+          const desc = dom.addDescInput.value.trim();
+          const parsedEpoch = fromKsaDateTimeLocalValue(dom.addDatetimeInput.value);
+
+          if (!title || !Number.isFinite(parsedEpoch)) {
+            showToast('يرجى إدخال عنوان وتاريخ صحيحين للعداد');
+            return;
+          }
+
+          const newCustomTimer = {
+            id: `custom-${Date.now()}`,
+            title,
+            category,
+            description: desc || 'عداد تنازلي مخصص بتوقيت المملكة العربية السعودية (UTC+3).',
+            startAnchorTimestamp: Date.now(),
+            officialTimestamp: parsedEpoch,
+            isCustom: true
+          };
+
+          state.customTimers.push(newCustomTimer);
+          saveCustomTimers();
+          renderAll();
+          closeAddModal();
+          showToast(`تمت إضافة العداد «${title}» بنجاح`);
+        });
+      }
+
+      function init() {
+        loadStateFromStorage();
+        dom.citySelect.value = state.selectedCity;
+        bindEvents();
+        renderAll();
+        setInterval(renderAll, 1000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
