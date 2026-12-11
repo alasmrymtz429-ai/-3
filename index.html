@@ -548,7 +548,7 @@
 
       function buildOfficialTimers() {
         // Anchor baseline around December 2026 (1448H) -> upcoming 2027 / 1448H-1449H events
-        const anchorYear = Math.max(2027, new Date(Date.now() + KSA_OFFSET_MS).getUTCFullYear() + (new Date(Date.now() + KSA_OFFSET_MS).getUTCMonth() >= 7 ? 1 : 0));
+        const anchorYear = 2026;
 
         return [
           {
