@@ -3,9 +3,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
- <meta name="google-site-verification" content="IvHYf51ShSk-EvSeafoBS-pwwvtYA75hCq5N0O8mRsw" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-​<link rel="shortcut icon" href="1796971511974_edit_66755715017346.png">
-  <title>مواقيت </title></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مواقيت — معتز الأسمري</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -548,7 +547,7 @@
 
       function buildOfficialTimers() {
         // Anchor baseline around December 2026 (1448H) -> upcoming 2027 / 1448H-1449H events
-        const anchorYear = 2026;
+        const anchorYear = Math.max(2027, new Date(Date.now() + KSA_OFFSET_MS).getUTCFullYear() + (new Date(Date.now() + KSA_OFFSET_MS).getUTCMonth() >= 7 ? 1 : 0));
 
         return [
           {
@@ -568,7 +567,7 @@
             hijriBadge: '1 شوال 1448هـ',
             description: 'العد التنازلي لحلول عيد الفطر السعيد أعاده الله علينا بالخير واليُمن والبركات.',
             startAnchorTimestamp: toKsaEpoch(2026, 3, 20, 0, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 3, 08, 0, 0, true),
+            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 3, 10, 0, 0, true),
             isCustom: false
           },
           {
