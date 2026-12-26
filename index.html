@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -299,7 +298,7 @@
     <footer class="pt-4 pb-8 text-center space-y-2">
       <div class="flex items-center justify-center gap-3">
         <span class="h-px w-16 bg-gradient-to-l from-goldRoyal/50 to-transparent"></span>
-        <span class="font-amiri text-goldLight text-base font-bold">✦ مواقيت — معتز الأسمري ✦</span>
+        <span class="font-amiri text-goldLight text-base font-bold">✦ مواقيت ✦</span>
         <span class="h-px w-16 bg-gradient-to-r from-goldRoyal/50 to-transparent"></span>
       </div>
       <p class="text-xs text-emerald-100/60">
@@ -524,60 +523,59 @@
         return Date.UTC(y, m - 1, d, h - KSA_OFFSET_HOURS, min, sec);
       }
 
-      /**
-       * Automatically ensures each official milestone target is strictly in the future
-       * relative to current KSA date (December 2026 -> 2027 / 1448H-1449H milestones),
-       * rolling forward by 1 Gregorian year (~354 days for Hijri or 365 for academic) if ever passed.
-       */
-      function resolveFutureKsaEpoch(baseYear, month, day, hour, minute, isHijriLunar = false) {
-        const nowMs = Date.now();
-        let target = toKsaEpoch(baseYear, month, day, hour, minute, 0);
-        let step = 0;
-        while (target <= nowMs && step < 10) {
-          step += 1;
-          if (isHijriLunar) {
-            // Advance ~354.367 days per Hijri year if a future cycle is needed
-            target += Math.round(354.367 * 24 * 60 * 60 * 1000);
-          } else {
-            target = toKsaEpoch(baseYear + step, month, day, hour, minute, 0);
-          }
+      function hijriParts(epochMs) {
+        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          timeZone: 'Asia/Riyadh', day: 'numeric', month: 'numeric', year: 'numeric'
+        }).formatToParts(new Date(epochMs));
+        const get = type => parseInt(parts.find(p => p.type === type).value, 10);
+        return { year: get('year'), month: get('month'), day: get('day') };
+      }
+
+      // Next occurrence (today included) of a Hijri day/month
+      function nextHijriEvent(month, day) {
+        const p = new Date(Date.now() + KSA_OFFSET_MS);
+        const today = toKsaEpoch(p.getUTCFullYear(), p.getUTCMonth() + 1, p.getUTCDate());
+        for (let i = 0; i < 400; i++) {
+          const t = today + i * 86400000;
+          const h = hijriParts(t + 43200000);
+          if (h.month === month && h.day === day) return { ts: t, year: h.year };
         }
-        return target;
+        return { ts: today, year: hijriParts(today).year };
       }
 
       function buildOfficialTimers() {
-        // Anchor baseline around December 2026 (1448H) -> upcoming 2027 / 1448H-1449H events
-        const anchorYear = Math.max(2027, new Date(Date.now() + KSA_OFFSET_MS).getUTCFullYear() + (new Date(Date.now() + KSA_OFFSET_MS).getUTCMonth() >= 7 ? 1 : 0));
-
+        const ramadan = nextHijriEvent(9, 1);
+        const fitr = nextHijriEvent(10, 1);
+        const adha = nextHijriEvent(12, 10);
         return [
           {
             id: 'rel-ramadan-1448',
             title: 'شهر رمضان المبارك',
             category: 'المناسبات الدينية',
-            hijriBadge: '1 رمضان 1448هـ',
+            hijriBadge: `1 رمضان ${ramadan.year}هـ`,
             description: 'العد التنازلي لاستقبال شهر الصيام والقيام والقرآن وفق تقويم أم القرى.',
-            startAnchorTimestamp: toKsaEpoch(2026, 3, 20, 0, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 2, 8, 0, 0, true),
+            startAnchorTimestamp: ramadan.ts - 354 * 86400000,
+            officialTimestamp: ramadan.ts,
             isCustom: false
           },
           {
             id: 'rel-eid-fitr-1448',
             title: 'عيد الفطر المبارك',
             category: 'المناسبات الدينية',
-            hijriBadge: '1 شوال 1448هـ',
+            hijriBadge: `1 شوال ${fitr.year}هـ`,
             description: 'العد التنازلي لحلول عيد الفطر السعيد أعاده الله علينا بالخير واليُمن والبركات.',
-            startAnchorTimestamp: toKsaEpoch(2026, 3, 20, 0, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 3, 10, 0, 0, true),
+            startAnchorTimestamp: fitr.ts - 354 * 86400000,
+            officialTimestamp: fitr.ts,
             isCustom: false
           },
           {
             id: 'rel-eid-adha-1448',
             title: 'عيد الأضحى المبارك',
             category: 'المناسبات الدينية',
-            hijriBadge: '10 ذو الحجة 1448هـ',
+            hijriBadge: `10 ذو الحجة ${adha.year}هـ`,
             description: 'العد التنازلي ليوم النحر وعيد الأضحى المبارك بتوقيت مكة المكرمة.',
-            startAnchorTimestamp: toKsaEpoch(2026, 5, 27, 0, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 5, 17, 0, 0, true),
+            startAnchorTimestamp: adha.ts - 354 * 86400000,
+            officialTimestamp: adha.ts,
             isCustom: false
           },
           {
@@ -587,17 +585,17 @@
             hijriBadge: 'رجب 1448هـ',
             description: 'موعد بداية إجازة منتصف العام الدراسي للطلاب والطالبات في المملكة.',
             startAnchorTimestamp: toKsaEpoch(2026, 8, 23, 7, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 1, 7, 13, 0, false),
+            officialTimestamp: toKsaEpoch(2027, 1, 7, 13, 0),
             isCustom: false
           },
           {
             id: 'edu-year-end-1448',
             title: 'موعد انتهاء الدراسة وبداية إجازة نهاية العام',
             category: 'التقويم الدراسي',
-            hijriBadge: 'ذو الحجة 1448هـ',
+            hijriBadge: '19 محرم 1449هـ',
             description: 'ختام العام الدراسي وبداية الإجازة الصيفية للطلاب والكادر التعليمي.',
             startAnchorTimestamp: toKsaEpoch(2026, 8, 23, 7, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 6, 17, 13, 0, false),
+            officialTimestamp: toKsaEpoch(2027, 6, 24, 13, 0),
             isCustom: false
           },
           {
@@ -607,7 +605,7 @@
             hijriBadge: 'ربيع الأول 1449هـ',
             description: 'عودة الطلاب والطالبات إلى مقاعد الدراسة لانطلاق العام الدراسي الجديد.',
             startAnchorTimestamp: toKsaEpoch(2027, 6, 17, 13, 0, 0),
-            officialTimestamp: resolveFutureKsaEpoch(anchorYear, 8, 22, 7, 0, false),
+            officialTimestamp: toKsaEpoch(2027, 8, 22, 7, 0),
             isCustom: false
           }
         ];
@@ -877,7 +875,8 @@
         const dhuhr = noon;
         const asr = noon + asrHA;
         const maghrib = noon + hourAngleForZenith(90.833);
-        const isha = maghrib + 1.5;
+        const noonEpoch = Date.UTC(ksaDateParts.year, ksaDateParts.month - 1, ksaDateParts.day, 9);
+        const isha = maghrib + (hijriParts(noonEpoch).month === 9 ? 2 : 1.5);
 
         return { fajr, sunrise, dhuhr, asr, maghrib, isha };
       }
@@ -1138,6 +1137,10 @@
         return Math.min(100, Math.max(4, Math.round((elapsed / span) * 100)));
       }
 
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
       function renderTimers(now) {
         const all = getAllTimers();
         const filtered = state.selectedCategory === 'الكل'
@@ -1245,7 +1248,7 @@
                 <!-- Top Badges Row -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span class="text-xs font-bold px-3 py-1 rounded-full bg-goldRoyal/15 text-goldLight border border-goldRoyal/30">
-                    ${timer.category}
+                    ${escapeHtml(timer.category)}
                   </span>
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${modeBadge}
@@ -1254,8 +1257,8 @@
                 </div>
 
                 <!-- Title & Description -->
-                <h3 class="font-amiri text-xl sm:text-2xl font-bold text-white mb-1">${timer.title}</h3>
-                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">${timer.description || ''}</p>
+                <h3 class="font-amiri text-xl sm:text-2xl font-bold text-white mb-1">${escapeHtml(timer.title)}</h3>
+                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">${escapeHtml(timer.description || '')}</p>
 
                 ${timerBodyHtml}
               </div>
@@ -1264,7 +1267,7 @@
               <div class="mt-4 pt-3.5 border-t border-goldRoyal/20 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  data-edit-id="${timer.id}"
+                  data-edit-id="${escapeHtml(timer.id)}"
                   class="edit-timer-btn flex-1 py-2 px-3 rounded-xl bg-emeraldSoft/70 hover:bg-emeraldSoft active:scale-[0.99] border border-goldRoyal/30 text-xs font-bold text-white transition cursor-pointer"
                 >
                   تعديل الموعد
@@ -1272,7 +1275,7 @@
 
                 <button
                   type="button"
-                  data-share-id="${timer.id}"
+                  data-share-id="${escapeHtml(timer.id)}"
                   class="share-timer-btn py-2 px-3 rounded-xl bg-goldRoyal/15 hover:bg-goldRoyal/25 active:scale-[0.99] border border-goldRoyal/35 text-xs font-bold text-goldLight transition cursor-pointer"
                   title="نسخ ومشاركة الوقت المتبقي"
                 >
@@ -1283,7 +1286,7 @@
                   customEdited
                     ? `<button
                         type="button"
-                        data-reset-id="${timer.id}"
+                        data-reset-id="${escapeHtml(timer.id)}"
                         class="reset-single-card-btn py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-xs font-bold text-amber-200 transition cursor-pointer"
                       >
                         استعادة
@@ -1295,7 +1298,7 @@
                   timer.isCustom
                     ? `<button
                         type="button"
-                        data-delete-id="${timer.id}"
+                        data-delete-id="${escapeHtml(timer.id)}"
                         class="delete-custom-btn py-2 px-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-xs font-bold text-red-200 transition cursor-pointer"
                         title="حذف العداد المخصص"
                       >
@@ -1365,10 +1368,10 @@
 
             let shareSummary = '';
             if (diffMs <= 0) {
-              shareSummary = `✦ مواقيت — معتز الأسمري ✦\n${timer.title} (${hijriStr})\nالحالة: حلّ الموعد الآن بتوقيت السعودية (UTC+3).`;
+              shareSummary = `✦ مواقيت ✦\n${timer.title} (${hijriStr})\nالحالة: حلّ الموعد الآن بتوقيت السعودية (UTC+3).`;
             } else {
               const p = formatCountdownBreakdown(diffMs);
-              shareSummary = `✦ مواقيت — معتز الأسمري ✦\nالمتبقي على «${timer.title}» (${hijriStr}):\n${p.days} يوم، ${p.hours} ساعة، ${p.minutes} دقيقة، و${p.seconds} ثانية (بتوقيت السعودية UTC+3).`;
+              shareSummary = `✦ مواقيت ✦\nالمتبقي على «${timer.title}» (${hijriStr}):\n${p.days} يوم، ${p.hours} ساعة، ${p.minutes} دقيقة، و${p.seconds} ثانية (بتوقيت السعودية UTC+3).`;
             }
             copyTextSafely(shareSummary);
             return;
@@ -1490,7 +1493,11 @@
         dom.citySelect.value = state.selectedCity;
         bindEvents();
         renderAll();
-        setInterval(renderAll, 1000);
+        let pressing = false;
+        dom.timersGrid.addEventListener('pointerdown', () => { pressing = true; });
+        ['pointerup', 'pointercancel'].forEach(type =>
+          window.addEventListener(type, () => setTimeout(() => { pressing = false; }, 0)));
+        setInterval(() => { if (!pressing) renderAll(); }, 1000);
       }
 
       if (document.readyState === 'loading') {
@@ -1502,4 +1509,4 @@
   </script>
 </body>
 </html>
-```
+
